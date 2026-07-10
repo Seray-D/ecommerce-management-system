@@ -1,22 +1,34 @@
 package Project;
 
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 public class Database {
-	//Before running the project, update the database connection details in Database.java with your local MySQL configuration.
-    private static final String URL = "";
-    private static final String USER = "";
-    private static final String PASSWORD = "";
 
-    public static Connection getConnection() {
-        Connection connection = null;
+    private static final Properties properties = new Properties();
+
+    static {
         try {
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (SQLException e) {
+            properties.load(new FileInputStream("db.properties"));
+        } catch (IOException e) {
             e.printStackTrace();
         }
-        return connection;
+    }
+
+    public static Connection getConnection() {
+        try {
+            return DriverManager.getConnection(
+                properties.getProperty("db.url"),
+                properties.getProperty("db.user"),
+                properties.getProperty("db.password")
+            );
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }
