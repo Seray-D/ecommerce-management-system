@@ -1,0 +1,145 @@
+package Project;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class Jackets extends JFrame {
+    private JButton addToCartButton;
+    private JButton commentsButton;
+    private JButton homeButton;
+    private JLabel trendyolLabel;
+
+    public Jackets() {
+        // Set window title
+        setTitle("Product Page");
+        // Set window size
+        setSize(800, 500);
+        // Set layout
+        setLayout(new BorderLayout());
+
+        // Set background color to Trendyol color
+        Color trendyolColor = new Color(250, 150, 60);
+        getContentPane().setBackground(trendyolColor);
+
+        // Create JLabel for "Trendyol" text
+        trendyolLabel = new JLabel("Trendyol");
+        trendyolLabel.setFont(new Font("Arial", Font.BOLD, 24));
+        trendyolLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        trendyolLabel.setForeground(Color.WHITE);
+        add(trendyolLabel, BorderLayout.NORTH);
+
+        // Create panel for Product Page section
+        JPanel productPanel = new JPanel(new BorderLayout());
+        productPanel.setBorder(BorderFactory.createLineBorder(trendyolColor, 2));
+
+        // Create JLabel for "Jackets" title
+        JLabel jacketsLabel = new JLabel(" Blue Bomber Jacket for Men");
+        jacketsLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        jacketsLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        jacketsLabel.setForeground(trendyolColor);
+        productPanel.add(jacketsLabel, BorderLayout.NORTH);
+
+        // Add product panel to the frame
+        add(productPanel, BorderLayout.CENTER);
+
+        // Create jacket panel
+        JPanel jacketPanel = new JPanel(new BorderLayout());
+        jacketPanel.setBackground(Color.WHITE);
+
+        // Add the jacket picture to the jacket panel
+        String jacketImagePath = "C:\\Users\\User\\OneDrive\\Resimler\\Saved Pictures\\clothe4.jpg";
+        JLabel jacketImageLabel = new JLabel();
+        try {
+            ImageIcon jacketImageIcon = new ImageIcon(jacketImagePath);
+            Image scaledJacketImage = jacketImageIcon.getImage().getScaledInstance(300, 300, Image.SCALE_SMOOTH);
+            jacketImageLabel.setIcon(new ImageIcon(scaledJacketImage));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        jacketPanel.add(jacketImageLabel, BorderLayout.CENTER);
+        double productPrice = 29.99; // Sample price
+
+
+        // Add jacket description
+        String priceString = String.format("$%.2f", productPrice); // Format the price string
+
+        JTextArea descriptionTextArea = new JTextArea("\n\nProduct details:\n" +
+                "Color: Blue\n" +
+        		"Gender: Men\n"+
+                "Material: Smooth Leather\n" +
+                "Closure: Zipper\n" +
+                "Style: Bomber\n" +
+                "Fit: Slightly Puffy\n"+
+                "Price: " + priceString);
+        descriptionTextArea.setFont(new Font("Arial", Font.BOLD, 20));
+        descriptionTextArea.setEditable(false);
+        descriptionTextArea.setBackground(Color.WHITE);
+        jacketPanel.add(descriptionTextArea, BorderLayout.EAST);
+
+        // Add jacket panel to the product panel
+        productPanel.add(jacketPanel, BorderLayout.CENTER);
+
+        // Create buttons
+        addToCartButton = new JButton("Add to Cart");
+        commentsButton = new JButton("Comments");
+        homeButton = new JButton("Home");
+
+        // Add action listeners to the buttons
+        addToCartButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Get product information
+                String productName = "Jacket";
+                double productPrice = 79.99; // Sample price
+
+                // Create an instance of MyCardPage only when adding a product
+                MyCardPage cardPage = new MyCardPage();
+                // Add the product to the card
+                cardPage.addProductToCard(productName, productPrice);
+                // Show the card page
+                cardPage.setVisible(true);
+            }
+        });
+
+        commentsButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Open the CommentPage when the button is clicked
+                CommentPage commentPage = new CommentPage();
+                commentPage.setVisible(true);
+            }
+        });
+
+        homeButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // Navigate to the Home page
+                HomePage homePage = new HomePage();
+                homePage.setVisible(true);
+                dispose(); // Close the current window
+            }
+        });
+
+        // Create button panel
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setBackground(trendyolColor);
+        buttonPanel.add(addToCartButton);
+        buttonPanel.add(commentsButton);
+        buttonPanel.add(homeButton); // Add home button to the panel
+
+        // Add button panel to the frame
+        add(buttonPanel, BorderLayout.SOUTH);
+
+        // Set window visibility
+        setVisible(true);
+        // Set default close operation
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public static void main(String[] args) {
+        // Create an instance of Jackets
+        new Jackets();
+    }
+}
